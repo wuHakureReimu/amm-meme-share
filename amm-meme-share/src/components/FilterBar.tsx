@@ -207,11 +207,11 @@ interface FilterBarProps {
 
 const FilterBar = ({
   characters,
-  allTags,
+  // allTags,
   selectedCharacter,
   onCharacterChange,
-  selectedTags,
-  onTagsChange,
+  // selectedTags,
+  // onTagsChange,
   randomMode,
   onRandomToggle,
   currentPageMemes,
@@ -224,7 +224,7 @@ const FilterBar = ({
   onRandomTrigger,
 }: FilterBarProps) => {
   const isMobile = useMediaQuery("(max-width: 640px)");
-  const [showAllTags, setShowAllTags] = useState(false);
+  // const [showAllTags, setShowAllTags] = useState(false);
 
   // 滑动指示器逻辑
   const tabsContainerRef = useRef<HTMLDivElement>(null);

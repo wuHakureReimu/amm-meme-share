@@ -1,10 +1,10 @@
 // src/components/Dashboard.tsx
 import { useEffect, useState } from 'react'
 import { useMemes } from '../hooks/useMemes'
-import { Link } from 'react-feather'
+// import { Link } from 'react-feather'
 
 const Dashboard = () => {
-  const { memes, characters } = useMemes()
+  const { memes } = useMemes()
   const [randomMeme, setRandomMeme] = useState<any>(null)
 
   useEffect(() => {
@@ -15,7 +15,7 @@ const Dashboard = () => {
   }, [memes])
 
   // 模拟访问量数据
-  const visitData = [114, 514, 191, 98,10]
+  // const visitData = [114, 514, 191, 98,10]
 
   return (
     <div className="dashboard">

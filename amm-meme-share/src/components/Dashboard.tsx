@@ -38,14 +38,9 @@ const Dashboard = () => {
 
         {/* 专区快速入口 */}
         <div className="card zones-card">
-          <h3>📁 表情包专区</h3>
+          <h3>📁 memes</h3>
           <div className="zone-links">
-            <Link to="/square?character=all" className="zone-link all">✨ 全部</Link>
-            {characters.map(char => (
-              <Link key={char} to={`/square?character=${char}`} className="zone-link">
-                {char === 'amiaomiao' ? '🐱 阿喵喵' : `🐾 ${char}`}
-              </Link>
-            ))}
+            施工中
           </div>
         </div>
 
@@ -53,13 +48,10 @@ const Dashboard = () => {
         <div className="card stats-card">
           <h3>📊 近期访问量</h3>
           <div className="visit-chart">
-            {visitData.map((val, i) => (
-              <div key={i} className="chart-bar" style={{ height: `${val/6}px` }}>
-                <span className="bar-value">{val}</span>
-              </div>
-            ))}
+            施工中
           </div>
           <div className="chart-labels">
+            施工中
           </div>
         </div>
       </div>

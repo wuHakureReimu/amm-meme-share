@@ -1,0 +1,22 @@
+# 依赖目录
+node_modules/
+# 构建产物
+build/
+dist/
+coverage/
+# 系统与编辑器文件
+DS_Store
+idea/
+vscode/
+*.sublime-project
+*.sublime-workspace
+# 日志与缓存
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+cache/
+*.tmp
+# 临时文件
+*.swp
+*.swo
+*~

@@ -1,17 +1,26 @@
 // src/components/Dashboard.tsx
 import { useEffect, useState } from 'react'
 import { useMemes } from '../hooks/useMemes'
-// import { Link } from 'react-feather'
+import { Shuffle } from 'react-feather'
 
-const Dashboard = () => {
-  const { memes } = useMemes()
+interface DashboardProps {
+  onNavigateToCharacter?: (character: string) => void
+}
+
+const Dashboard = ({ onNavigateToCharacter }: DashboardProps) => {
+  const { memes, characters } = useMemes()
   const [randomMeme, setRandomMeme] = useState<any>(null)
 
-  useEffect(() => {
+  // 随机选择一个 meme
+  const pickRandomMeme = () => {
     if (memes.length) {
       const randomIndex = Math.floor(Math.random() * memes.length)
       setRandomMeme(memes[randomIndex])
     }
+  }
+
+  useEffect(() => {
+    pickRandomMeme()
   }, [memes])
 
   // 模拟访问量数据
@@ -22,7 +31,12 @@ const Dashboard = () => {
       <div className="dashboard-grid">
         {/* 每日随机推送 */}
         <div className="card random-card">
-          <h3>✨ 随机meme</h3>
+          <div className="card-header">
+            <h3>✨ 随机meme</h3>
+            <button className="random-refresh-btn" onClick={pickRandomMeme} title="换一个">
+              <Shuffle size={18} />
+            </button>
+          </div>
           {randomMeme && (
             <div className="random-meme-display">
               <img src={randomMeme.path} alt="random meme" />
@@ -38,9 +52,17 @@ const Dashboard = () => {
 
         {/* 专区快速入口 */}
         <div className="card zones-card">
-          <h3>📁 memes</h3>
+          <h3>📁 专区传送门</h3>
           <div className="zone-links">
-            施工中
+            {characters.slice(0, 8).map((char) => (
+              <button
+                key={char}
+                className="zone-link"
+                onClick={() => onNavigateToCharacter?.(char)}
+              >
+                {char}
+              </button>
+            ))}
           </div>
         </div>
 

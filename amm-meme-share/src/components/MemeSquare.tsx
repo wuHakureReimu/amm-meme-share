@@ -5,16 +5,29 @@ import MemeGrid from './MemeGrid';
 import { useMemes } from '../hooks/useMemes';
 import { filterMemes } from '../utils/memeHelpers';
 
-const MemeSquare = () => {
+interface MemeSquareProps {
+  initialCharacter?: string | null;
+  onInitialCharacterUsed?: () => void;
+}
+
+const MemeSquare = ({ initialCharacter, onInitialCharacterUsed }: MemeSquareProps) => {
   const { memes, characters, tags } = useMemes();
   const [selectedCharacter, setSelectedCharacter] = useState('all');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [randomMode, setRandomMode] = useState(false);
   const [pageSize, setPageSize] = useState(20);
-  
+
   // 随机刷新触发器（仅用于 randomMode 下重新生成）
   const [randomRefresh, setRandomRefresh] = useState(0);
+
+  // 处理从 Dashboard 导航过来的初始角色
+  useEffect(() => {
+    if (initialCharacter && characters.includes(initialCharacter)) {
+      setSelectedCharacter(initialCharacter);
+      onInitialCharacterUsed?.();
+    }
+  }, [initialCharacter, characters, onInitialCharacterUsed]);
 
   const filtered = useMemo(
     () => filterMemes(memes, selectedCharacter, selectedTags),

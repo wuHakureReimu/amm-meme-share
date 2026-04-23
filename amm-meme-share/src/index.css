@@ -254,6 +254,36 @@ a {
   border: 1px solid rgba(186, 201, 221, 0.3);
 }
 
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.card-header h3 {
+  margin: 0;
+}
+
+.random-refresh-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.random-refresh-btn:hover {
+  background: var(--secondary);
+  transform: rotate(180deg);
+}
+
 .random-meme-display img {
   width: 100%;
   border-radius: 16px;
@@ -275,6 +305,16 @@ a {
   font-weight: 600;
   color: var(--primary);
   border: 1px solid var(--soft);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+}
+
+.zone-link:hover {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  transform: translateY(-2px);
 }
 
 .visit-chart {
